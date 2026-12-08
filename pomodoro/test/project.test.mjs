@@ -22,9 +22,9 @@ describe('프로젝트 구성', () => {
   it('manifest: 패키지명·버전·feature', () => {
     assert.equal(manifest.package, 'com.hun4175.pomodoro')
     assert.equal(manifest.name, 'BOOST')
-    assert.equal(manifest.versionName, '0.1.10')
-    assert.equal(manifest.versionCode, 11)
-    assert.equal(pkg.version, '0.1.10')
+    assert.equal(manifest.versionName, '0.1.11')
+    assert.equal(manifest.versionCode, 12)
+    assert.equal(pkg.version, '0.1.11')
     assert.ok(manifest.deviceTypeList.includes('watch'))
     assert.deepEqual(
       manifest.features.map((f) => f.name).sort(),
@@ -171,11 +171,15 @@ describe('프로젝트 구성', () => {
     assert.equal(files.length, 60)
   })
 
-  it('앱 아이콘 logo.png 는 확정 시안 A SECTOR(docs/icon-design/A/icon-192.png)와 바이트 동일', () => {
+  it('앱 아이콘 logo.png 는 확정 시안 SWEEP CLOCK(docs/icon-design/sweep-clock/icon-192.png)과 바이트 동일, 이전 A SECTOR 아님', () => {
     assert.equal(manifest.icon, '/common/logo.png')
     const logo = readFileSync(path.join(SRC, 'common/logo.png'))
-    const iconA = readFileSync(path.join(ROOT, 'docs/icon-design/A/icon-192.png'))
-    assert.ok(logo.equals(iconA))
+    const icon = readFileSync(path.join(ROOT, 'docs/icon-design/sweep-clock/icon-192.png'))
+    assert.ok(logo.equals(icon))
+    assert.ok(!logo.equals(readFileSync(path.join(ROOT, 'docs/icon-design/A/icon-192.png'))))
+    // RGBA(색 형식 6), 비트 깊이 8
+    assert.equal(logo[24], 8)
+    assert.equal(logo[25], 6)
     // PNG IHDR 폭·높이 = 192x192
     assert.equal(logo.readUInt32BE(16), 192)
     assert.equal(logo.readUInt32BE(20), 192)

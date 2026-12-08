@@ -2,9 +2,11 @@
 
 REDMI Watch 6 글로벌(`M2523W1`, 펌웨어 `3.200.085`, 화면 432×514)용 Vela JS 퀵앱 **BOOST**입니다(런처 표시 이름). 집중과 휴식을 번갈아 재는 타이머입니다. 시작 전에 설정 화면에서 집중 시간(5~60분), 휴식 시간(1~30분), 반복 여부, 타이머 테마를 고릅니다.
 
-- 패키지: `com.hun4175.pomodoro` · 버전 `0.1.10` (versionCode 11)
-- 산출물: [`dist/com.hun4175.pomodoro.debug.0.1.10.rpk`](dist/) (toolkit 내장 디버그 서명, 자세한 정보는 [`dist/BUILD_INFO.md`](dist/BUILD_INFO.md))
-- 0.1.10은 실기기 설치·확인 전입니다.
+- 패키지: `com.hun4175.pomodoro` · 버전 `0.1.11` (versionCode 12)
+- 산출물: [`dist/com.hun4175.pomodoro.debug.0.1.11.rpk`](dist/) (toolkit 내장 디버그 서명, 자세한 정보는 [`dist/BUILD_INFO.md`](dist/BUILD_INFO.md))
+- 0.1.11은 실기기 설치·확인 전입니다.
+
+<img src="docs/icon-design/sweep-clock/icon-192.png" width="96" alt="BOOST 앱 아이콘 SWEEP CLOCK">
 
 | 테마 고르기 (0.1.10 순서) | SWEEP (기본) | 설정 |
 |---|---|---|
@@ -87,13 +89,13 @@ cd pomodoro
 npm install
 npm run preview  # 아이콘, BOOSTER 게이지, 톱니·썸네일, 0.1.10 미리보기 PNG 다시 생성 (선택)
 npm test         # node:test 단위 테스트
-npm run build    # dist/com.hun4175.pomodoro.debug.0.1.10.rpk
+npm run build    # dist/com.hun4175.pomodoro.debug.0.1.11.rpk
 ```
 
 `sign/` 폴더가 없으면 aiot-toolkit 내장 디버그 인증서(CN=localhost)로 서명됩니다.  
-0.1.10은 릴리즈 서명을 하지 않았습니다. `npm run release`는 `dist/`를 지울 수 있어 넣지 않았습니다.
+0.1.11은 릴리즈 서명을 하지 않았습니다. `npm run release`는 `dist/`를 지울 수 있어 넣지 않았습니다.
 
-아이콘은 확정 시안 `docs/icon-design/A/icon-192.png`(생성기 `docs/icon-design/gen_icons.py`)를 `scripts/gen-preview.py`가 `src/common/logo.png`로 복사합니다. BOOSTER 게이지 PNG는 `scripts/gen-booster.py`, 톱니·테마 썸네일과 `docs/preview-0.1.10-*.png`는 `scripts/gen-preview-ui.py`(Python / Pillow, 0.1.9 때 이름은 `gen-preview-0.1.9.py`)가 만듭니다. 미리보기는 `scripts/render-tree.mjs`가 실제 `index.ux` 템플릿·스타일과 `timer.js` 값을 평가한 결과를 그린 것이고, 실기기 화면 캡처가 아닙니다. `index.ux`의 템플릿·스타일은 `scripts/gen-index-ux.py`가 디자인 좌표로 생성합니다.
+아이콘은 확정 시안 SWEEP CLOCK `docs/icon-design/sweep-clock/icon-192.png`(192×192 RGBA, 생성기 `docs/icon-design/sweep-clock/gen_icons.py`)를 `scripts/gen-preview.py`가 `src/common/logo.png`로 복사합니다. `logo.png`는 manifest `icon`에서만 씁니다. 0.1.8~0.1.10 아이콘(A SECTOR)은 `docs/icon-design/A/`에 남겨 두었습니다. BOOSTER 게이지 PNG는 `scripts/gen-booster.py`, 톱니·테마 썸네일과 `docs/preview-0.1.10-*.png`는 `scripts/gen-preview-ui.py`(Python / Pillow, 0.1.9 때 이름은 `gen-preview-0.1.9.py`)가 만듭니다. 미리보기는 `scripts/render-tree.mjs`가 실제 `index.ux` 템플릿·스타일과 `timer.js` 값을 평가한 결과를 그린 것이고, 실기기 화면 캡처가 아닙니다. `index.ux`의 템플릿·스타일은 `scripts/gen-index-ux.py`가 디자인 좌표로 생성합니다.
 
 ## 설치
 
@@ -113,6 +115,7 @@ MIT. [`LICENSE`](LICENSE) 참고.
 
 ## 변경 이력
 
+- **0.1.11**: 앱 아이콘을 SWEEP CLOCK(흰 베젤 시계판, 남은 집중 빨강·휴식 초록 조각)으로 교체. 화면·조작·타이머는 그대로.
 - **0.1.10**: 테마 순서를 1 SWEEP(기본) · 2 SAND · 3 BATTERY · 4 BOOSTER로 변경(이미 고른 테마는 유지). 백그라운드로 가도 초기화하지 않고 일시정지 상태로 보존(남은 시간·단계·화면), 돌아오면 탭으로 재개. 앱이 다시 켜져도 저장된 세션을 일시정지 상태로 복원.
 - **0.1.9**: 테마 4종(SAND 기본·BOOSTER·BATTERY·SWEEP)과 왼쪽 아래 톱니 → 테마 목록 추가(설정에 `theme` 저장). 설정 화면을 공통 TWIN TUBES로 교체(세로 조작·축 잠금·뒤로가기 가드 유지). THERMO 설정 PNG 52장 제거로 rpk 약 1.28MB → 0.95MB.
 - **0.1.8**: 앱 이름을 BOOST로 바꾸고 아이콘을 부채꼴 게이지(A SECTOR)로 교체. 패키지명·화면·조작·타이머는 그대로.
